@@ -14,35 +14,34 @@
       justify-content: center;
       align-items: flex-start;
       min-height: 100vh;
-      padding: 16px;
+      padding: 12px;
     }
 
     .grid {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 10px;
       justify-content: center;
       width: 100%;
-      max-width: 1120px;
+      max-width: 960px;
     }
 
     .card {
       background: #fff;
-      border-radius: 18px;
-      padding: 20px 18px 18px;
-      width: 340px;
-      max-width: 340px;
+      border-radius: 14px;
+      padding: 14px 14px 12px;
+      width: 280px;
+      max-width: 280px;
       flex-shrink: 0;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.07);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
-    /* テーマカラー（accent = ボーダー上部・数字色） */
-    .card-1 { border-top: 4px solid #f472b6; }
-    .card-2 { border-top: 4px solid #fb923c; }
-    .card-3 { border-top: 4px solid #a78bfa; }
+    .card-1 { border-top: 3px solid #f472b6; }
+    .card-2 { border-top: 3px solid #fb923c; }
+    .card-3 { border-top: 3px solid #a78bfa; }
 
     .card-1 .days { color: #f472b6; }
     .card-2 .days { color: #fb923c; }
@@ -52,94 +51,92 @@
     .card-2 .save-btn { background: #fb923c; }
     .card-3 .save-btn { background: #a78bfa; }
 
-    /* タイトル入力 */
     .title-input {
-      font-size: 15px;
+      font-size: 13px;
       font-weight: 700;
       color: #1a1a1a;
       border: none;
       border-bottom: 1.5px solid #e5e7eb;
       outline: none;
       width: 100%;
-      padding: 2px 0 4px;
+      padding: 2px 0 3px;
       background: transparent;
       transition: border-color 0.2s;
     }
     .title-input:focus { border-color: #9ca3af; }
     .title-input::placeholder { color: #d1d5db; font-weight: 400; }
 
-    /* 残り日数 */
     .days-block {
       text-align: center;
-      padding: 8px 0 4px;
+      padding: 6px 0 2px;
     }
     .days-label {
-      font-size: 11px;
+      font-size: 10px;
       color: #9ca3af;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 2px;
+      letter-spacing: 0.06em;
+      margin-bottom: 1px;
     }
     .days {
-      font-size: 64px;
+      font-size: 52px;
       font-weight: 800;
       line-height: 1;
       letter-spacing: -2px;
     }
     .days-unit {
-      font-size: 13px;
+      font-size: 12px;
       color: #6b7280;
-      margin-top: 2px;
+      margin-top: 1px;
     }
-    .days-past { font-size: 32px; color: #d1d5db !important; }
+    .days-past { font-size: 28px; color: #d1d5db !important; }
 
-    /* 目標日ピッカー */
     .date-row {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
     .date-label {
-      font-size: 12px;
+      font-size: 11px;
       color: #6b7280;
       white-space: nowrap;
     }
     .date-input {
       flex: 1;
-      font-size: 13px;
+      font-size: 12px;
       color: #374151;
       border: 1.5px solid #e5e7eb;
-      border-radius: 8px;
-      padding: 5px 8px;
+      border-radius: 7px;
+      padding: 4px 6px;
       outline: none;
       background: #f9fafb;
       transition: border-color 0.2s;
     }
     .date-input:focus { border-color: #9ca3af; background: #fff; }
 
-    /* 保存ボタン */
-    .save-btn {
-      width: 100%;
-      padding: 8px;
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .save-btn, .reset-btn {
+      padding: 6px 4px;
       border: none;
-      border-radius: 10px;
-      color: #fff;
-      font-size: 13px;
+      border-radius: 8px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      opacity: 0.92;
       transition: opacity 0.15s;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
     }
+    .save-btn { color: #fff; opacity: 0.92; }
     .save-btn:hover { opacity: 1; }
-    .save-btn:active { opacity: 0.8; }
+    .save-btn:active { opacity: 0.75; }
 
-    /* 目標日テキスト */
-    .target-date-text {
-      font-size: 11px;
-      color: #9ca3af;
-      text-align: center;
+    .reset-btn {
+      background: #f3f4f6;
+      color: #6b7280;
     }
+    .reset-btn:hover { background: #e5e7eb; }
+    .reset-btn:active { background: #d1d5db; }
   </style>
 </head>
 <body>
@@ -151,12 +148,14 @@
         <div class="days">—</div>
         <div class="days-unit">日</div>
       </div>
-      <div class="target-date-text"></div>
       <div class="date-row">
         <span class="date-label">目標日</span>
         <input class="date-input" type="date" />
       </div>
-      <button class="save-btn">保存する</button>
+      <div class="btn-row">
+        <button class="save-btn">保存</button>
+        <button class="reset-btn">リセット</button>
+      </div>
     </div>
 
     <div class="card card-2" id="card-1">
@@ -166,12 +165,14 @@
         <div class="days">—</div>
         <div class="days-unit">日</div>
       </div>
-      <div class="target-date-text"></div>
       <div class="date-row">
         <span class="date-label">目標日</span>
         <input class="date-input" type="date" />
       </div>
-      <button class="save-btn">保存する</button>
+      <div class="btn-row">
+        <button class="save-btn">保存</button>
+        <button class="reset-btn">リセット</button>
+      </div>
     </div>
 
     <div class="card card-3" id="card-2">
@@ -181,12 +182,14 @@
         <div class="days">—</div>
         <div class="days-unit">日</div>
       </div>
-      <div class="target-date-text"></div>
       <div class="date-row">
         <span class="date-label">目標日</span>
         <input class="date-input" type="date" />
       </div>
-      <button class="save-btn">保存する</button>
+      <div class="btn-row">
+        <button class="save-btn">保存</button>
+        <button class="reset-btn">リセット</button>
+      </div>
     </div>
   </div>
 
@@ -202,29 +205,20 @@
       return Math.round((target - today) / (1000 * 60 * 60 * 24));
     }
 
-    function formatDate(dateStr) {
-      if (!dateStr) return '';
-      const d = new Date(dateStr);
-      return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
-    }
-
     function renderCard(card, data) {
       const daysEl = card.querySelector('.days');
       const unitEl = card.querySelector('.days-unit');
       const labelEl = card.querySelector('.days-label');
-      const targetText = card.querySelector('.target-date-text');
 
       if (!data.date) {
         daysEl.textContent = '—';
         daysEl.className = 'days';
         unitEl.textContent = '日';
         labelEl.textContent = 'あと';
-        targetText.textContent = '';
         return;
       }
 
       const diff = calcDays(data.date);
-      targetText.textContent = formatDate(data.date);
 
       if (diff > 0) {
         daysEl.textContent = diff;
@@ -263,8 +257,8 @@
       const titleInput = card.querySelector('.title-input');
       const dateInput = card.querySelector('.date-input');
       const saveBtn = card.querySelector('.save-btn');
+      const resetBtn = card.querySelector('.reset-btn');
 
-      // 保存済みデータを復元
       if (all[i].title) titleInput.value = all[i].title;
       if (all[i].date) dateInput.value = all[i].date;
       renderCard(card, all[i]);
@@ -272,13 +266,17 @@
       saveBtn.addEventListener('click', () => {
         all[i] = { title: titleInput.value, date: dateInput.value };
         saveAll(all);
-        // タイトル表示更新
-        if (titleInput.value) {
-          titleInput.placeholder = titleInput.value;
-        }
         renderCard(card, all[i]);
-        saveBtn.textContent = '✓ 保存しました';
-        setTimeout(() => { saveBtn.textContent = '保存する'; }, 1500);
+        saveBtn.textContent = '✓ 保存';
+        setTimeout(() => { saveBtn.textContent = '保存'; }, 1500);
+      });
+
+      resetBtn.addEventListener('click', () => {
+        titleInput.value = '';
+        dateInput.value = '';
+        all[i] = {};
+        saveAll(all);
+        renderCard(card, {});
       });
     });
   </script>
